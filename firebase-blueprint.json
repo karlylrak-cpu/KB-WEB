@@ -1,0 +1,543 @@
+{
+  "entities": {
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Authorized KB Taller Creativo staff member and module permissions.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin", "tech_lead", "creative_manager", "support_agent"]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "modules": {
+          "type": "array",
+          "description": "Allowed KB Control Center modules (max 15)"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "name", "role", "modules", "active", "createdAt", "updatedAt"]
+    },
+    "SiteSetting": {
+      "title": "SiteSetting",
+      "description": "Public site configuration such as campaign toggles, WhatsApp contact, social URLs, and SEO metadata.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "christmasEnabled": {
+          "type": "boolean"
+        },
+        "christmasHeadline": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "christmasSubheadline": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "whatsappPhoneRaw": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "whatsappPhoneFormatted": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "googleReviewsUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "ga4Id": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "gscVerification": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["key", "updatedAt"]
+    },
+    "CatalogProduct": {
+      "title": "CatalogProduct",
+      "description": "Public catalog item for KB Personalizados (strictly public prices only, zero internal financial data).",
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "collection": {
+          "type": "string",
+          "enum": ["thermal", "jewelry", "start_business"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published", "scheduled", "archived"]
+        },
+        "christmasFeatured": {
+          "type": "boolean"
+        },
+        "priceEsIndividualEur": {
+          "type": "number"
+        },
+        "priceEsWholesaleEur": {
+          "type": "number"
+        },
+        "priceVeWholesaleUsd": {
+          "type": "number"
+        },
+        "minWholesaleQty": {
+          "type": "number"
+        },
+        "unitLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "variants": {
+          "type": "array",
+          "description": "Available finish or color names (max 12)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["sku", "name", "collection", "description", "status", "updatedAt"]
+    },
+    "PortfolioEntry": {
+      "title": "PortfolioEntry",
+      "description": "Published or draft project for KB Creative Gallery, KB Web Showroom, or KB Tech Lab.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 80
+        },
+        "area": {
+          "type": "string",
+          "enum": ["creative", "web", "tech"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "clientName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "projectType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "businessSolution": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "beforeImageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "liveUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "palette": {
+          "type": "array",
+          "description": "Brand hex colors (max 8)"
+        },
+        "technologies": {
+          "type": "array",
+          "description": "Tech stack tags (max 15)"
+        },
+        "features": {
+          "type": "array",
+          "description": "Key delivered features (max 12)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published", "scheduled", "archived"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["slug", "area", "title", "description", "status", "updatedAt"]
+    },
+    "ExperienceReview": {
+      "title": "ExperienceReview",
+      "description": "Real client experience and 1-5 star review for KB Experiences (strictly NO email stored publicly).",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "authorPhotoUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "area": {
+          "type": "string",
+          "enum": ["web", "software", "marketing", "soporte", "personalizados", "formacion"]
+        },
+        "relatedProjectSlug": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "relatedProjectTitle": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "rating": {
+          "type": "number"
+        },
+        "verificationType": {
+          "type": "string",
+          "enum": ["identity_confirmed", "verified_client", "google_official"]
+        },
+        "verificationRef": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "consentPublished": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "published", "flagged"]
+        },
+        "kbReply": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "kbReplyAuthor": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["authorUid", "authorName", "area", "comment", "rating", "verificationType", "consentPublished", "status", "createdAt", "updatedAt"]
+    },
+    "LearningGuide": {
+      "title": "LearningGuide",
+      "description": "Interactive PDF guide or digital training resource in KB Learning Library.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Inicial", "Intermedio", "Avanzado"]
+        },
+        "price": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["EUR", "USD"]
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "pageCount": {
+          "type": "number"
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "license": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published", "scheduled", "archived"]
+        },
+        "samplePagesCount": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["slug", "title", "description", "category", "author", "level", "price", "currency", "status", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Technical support ticket in KB Soporte (PII protected; accessible only to staff or owning authenticated user).",
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "string",
+          "pattern": "^KB-SUP-[0-9]{4}-[A-Z0-9]{4,8}$",
+          "maxLength": 32
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "clientEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "clientPhone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "serviceType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "deviceInfo": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["baja", "media", "alta", "emergencia"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["recibido", "diagnostico", "en_proceso", "esperando_cliente", "resuelto", "cerrado"]
+        },
+        "assignedTo": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "diagnosis": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "warrantyInfo": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "hoursLogged": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["reference", "clientName", "serviceType", "description", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "UserLibraryEntry": {
+      "title": "UserLibraryEntry",
+      "description": "Purchased digital guide entry belonging exclusively to a client user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "guideSlug": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "guideTitle": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "orderRef": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["test", "live"]
+        },
+        "purchasedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "guideSlug", "guideTitle", "orderRef", "mode", "purchasedAt"]
+    },
+    "ReviewInvite": {
+      "title": "ReviewInvite",
+      "description": "Private review invitation token linked to a real project or order.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "area": { "type": "string", "enum": ["web", "software", "marketing", "soporte", "personalizados", "formacion"] },
+        "projectSlug": { "type": "string", "maxLength": 80 },
+        "projectTitle": { "type": "string", "maxLength": 140 },
+        "clientLabel": { "type": "string", "maxLength": 100 },
+        "orderRef": { "type": "string", "maxLength": 64 },
+        "used": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "area", "projectTitle", "used", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/team_members/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Authorized KB staff roles and module permissions (admin-only write, staff-only read)."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSetting" },
+      "description": "Public site configuration including campaign toggles, WhatsApp, socials, and SEO."
+    },
+    "/catalog_products/{productId}": {
+      "schema": { "$ref": "#/entities/CatalogProduct" },
+      "description": "Public catalog items (no internal costs or margins)."
+    },
+    "/portfolio_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/PortfolioEntry" },
+      "description": "Creative Gallery, Web Showroom, and Tech Lab projects."
+    },
+    "/experience_reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ExperienceReview" },
+      "description": "Real verified client reviews and KB Experiences."
+    },
+    "/review_invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/ReviewInvite" },
+      "description": "Private review invitation codes for verified client reviews."
+    },
+    "/learning_guides/{guideId}": {
+      "schema": { "$ref": "#/entities/LearningGuide" },
+      "description": "KB Learning Library digital guides metadata."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "KB Soporte technical tickets (restricted to staff or ticket owner)."
+    },
+    "/users/{userId}/library/{entryId}": {
+      "schema": { "$ref": "#/entities/UserLibraryEntry" },
+      "description": "Private purchased digital guides per authenticated client."
+    }
+  }
+}

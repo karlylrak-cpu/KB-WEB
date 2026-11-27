@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* Optional local corporate display font hook (loads automatically when DH Milate files exist in /public/fonts/) */
+@font-face {
+  font-family: 'DH Milate';
+  src: local('DH Milate'), local('DHMilate');
+  font-display: swap;
+}
+
+@layer base {
+  body {
+    font-family: 'Poppins', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #171717;
+    background-color: #F7F4EE;
+  }
+
+  .font-display-kb {
+    font-family: 'DH Milate', 'Poppins', system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: #28D6BF;
+    color: #171717;
+  }
+}
+
+/* Custom smooth transitions for minimalist feel */
+button, a, input, select, textarea {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes reverseSlowSpin {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes floatGentleDelayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes ribbonFloat3D {
+  0%, 100% { transform: perspective(1200px) rotateX(2deg) rotateY(-1.5deg) translateY(0px); }
+  50% { transform: perspective(1200px) rotateX(-1.5deg) rotateY(1.5deg) translateY(-4px); }
+}
+
+@keyframes maskRevealUp {
+  0% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(12px); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  100% { transform: translateX(250%) skewX(-20deg); }
+}
+
+@keyframes softPulseGlow {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.06); }
+}
+
+@keyframes borderGlowShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes subtleWave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 120s linear infinite;
+}
+
+.animate-reverse-slow-spin {
+  animation: reverseSlowSpin 90s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatGentleDelayed 6s ease-in-out 1.5s infinite;
+}
+
+.animate-ribbon-3d {
+  animation: ribbonFloat3D 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-mask-reveal {
+  animation: maskRevealUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-soft-pulse-glow {
+  animation: softPulseGlow 4s ease-in-out infinite;
+}
+
+.animate-subtle-wave {
+  animation: subtleWave 8s ease-in-out infinite;
+}
+
+.animate-border-glow {
+  background-size: 200% 200%;
+  animation: borderGlowShift 6s ease infinite;
+}
+
+/* Glassmorphism smooth shine effect */
+.shine-hover-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-hover-effect::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.shine-hover-effect:hover::after {
+  transform: translateX(100%);
+}
+
+/* 3D Perspective helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Respect accessibility reduced-motion preference globally */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
